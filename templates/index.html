@@ -1,0 +1,46 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RozaBot - Portfolio Chat</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="chat-wrapper">
+    <div class="sidebar">
+      <div class="profile">
+        <div class="avatar">SR</div>
+        <div class="name">Shekh Roza</div>
+        <div class="role">Developer • AI • Flask</div>
+      </div>
+      <div class="quick-actions">
+        <button data-msg="Hi">Say Hi</button>
+        <button data-msg="1">Experience</button>
+        <button data-msg="2">Projects</button>
+        <button data-msg="3">Studies</button>
+        <button data-msg="4">Skills</button>
+        <button data-msg="5">Languages</button>
+        <button data-msg="6">Activities</button>
+      </div>
+    </div>
+
+    <div class="chat-panel">
+      <div class="header">RozaBot</div>
+
+      <div id="chat-box" class="chat-box">
+        <div class="bot-message">Hi 👋  — type "Hi" to know about me</div>
+      </div>
+
+      <div class="input-area">
+        <button id="mic-btn" title="Voice input">🎤</button>
+        <input id="user-input" type="text" placeholder="Type a message..." autocomplete="off" />
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
