@@ -1,72 +1,85 @@
-# app.py
 import os
 from flask import Flask, render_template, request, jsonify
 import openai
 
 app = Flask(__name__)
 
-# Optional: set OPENAI_API_KEY in environment for AI replies
 openai.api_key = os.getenv("OPENAI_API_KEY")
 
-# System prompt if OpenAI is used for open queries
 SYSTEM_PROMPT = (
     "You are RozaBot — a friendly concise portfolio assistant for Shekh Roza. "
-    "When asked general questions not covered by the menu, answer briefly and helpfully about Shekh Roza's skills, projects, experience, and contact."
+    "Answer briefly about her skills, projects, experience, and contact."
 )
 
-# Deterministic menu replies (1-6)
+# ✅ Updated Menu (1–8 correct)
 MENU_REPLY = (
-    "Hi, I'm <b>Shekh Roza</b> 👋<br>"
+    "Hi, I'm <b>Shekh Roza</b> <br>"
     "Here are some things you can know about me:<br><br>"
     "1️⃣ Experience<br>"
     "2️⃣ Projects<br>"
     "3️⃣ Studies<br>"
     "4️⃣ Skills<br>"
     "5️⃣ Languages<br>"
-    "6️⃣ Activities<br><br>"
-    "Please type the number (1–6) to know more!"
+    "6️⃣ Certifications 📜<br>"
+    "7️⃣ Activities<br>"
+    "8️⃣ Resume 📄<br><br>"
+    "Please type the number (1–8) to know more!"
 )
 
 DETAILED = {
     "1": (
-        "<b>Experience 👩‍💻</b><br>"
-        "- Worked on Flask-based AI projects<br>"
-        "- Integrated Twilio for WhatsApp automation<br>"
-        "- Created Fake News Detection system<br>"
-        "- Developed Taskify SaaS with Laravel"
+        "<b>Experience </b><br>"
+        "• Worked on Flask-based AI projects<br>"
+        "• Web Developer Intern at JIPPYMart"
     ),
-    "2": (
-        "<b>Projects 🚀</b><br>"
-        "• Fake News Detector (Flask + ML)<br>"
-        "• WhatsApp Auto Reply Bot (Twilio + Flask)<br>"
-        "• Taskify SaaS (Laravel)<br>"
-        "• RozaBot (this portfolio chatbot)"
-    ),
+
+   "2": (
+    "<b>Projects </b><br>"
+    "• <a href='https://github.com/roza654/AI-image-Authencition-Model' target='_blank'>Fake Image Detection System (ML + DL)</a><br>"
+    "• <a href='https://github.com/roza654/ats-resume-checker' target='_blank'>ATS Resume Checker (NLP)</a><br>"
+    "• <a href='https://github.com/roza654/online-auction-system' target='_blank'>Online Auction System (Web App)</a><br>"
+    "• <a href='https://github.com/roza654/rozabot' target='_blank'>RozaBot – Portfolio Chatbot</a>"
+),
+
     "3": (
         "<b>Studies 🎓</b><br>"
-        "- Bachelor's in Computer Science<br>"
-        "- Focus on AI & Web Development<br>"
-        "- Participated in ML hackathons"
+        "• Bachelor's in Computer Science<br>"
+        "• Specialization in AI & Data Science<br>"
+        "• Participated in ML Hackathons"
     ),
+
     "4": (
-        "<b>Skills 🧠</b><br>"
-        "• Flask, Python, HTML, CSS, JS<br>"
+        "<b>Skills </b><br>"
+        "• Python, Flask, HTML, CSS<br>"
         "• Machine Learning & Data Analysis<br>"
-        "• Twilio API Integration<br>"
-        "• Laravel (PHP)"
+        "• Git, SQL, Tableau, Power BI"
     ),
+
     "5": (
-        "<b>Languages 🌍</b><br>"
+        "<b>Languages </b><br>"
         "• English<br>"
         "• Hindi<br>"
-        "• Marathi"
+        "• Telugu"
     ),
-    "6": (
-        "<b>Activities 💫</b><br>"
-        "- Building creative web apps<br>"
-        "- Learning new AI tools<br>"
-        "- Participating in coding events<br>"
-        "- Exploring UI/UX designs"
+"6": (
+    "<b>Certifications </b><br>"
+    "• <a href='https://your-link-1.com' target='_blank'>Web Developer Intern Certificate – JIPPYMart</a><br>"
+    "• <a href='https://your-link-2.com' target='_blank'>Machine Learning – Codetantra</a><br>"
+    "• <a href='https://your-link-3.com' target='_blank'>Internet of Things – NPTEL</a><br>"
+    "• <a href='https://your-link-4.com' target='_blank'>Power BI – Forage</a><br>"
+    "• <a href='https://your-link-5.com' target='_blank'>Git & GitHub – Udemy</a>"
+),
+
+    "7": (
+        "<b>Activities </b><br>"
+        "• Building AI & Web projects<br>"
+        "• Exploring UI/UX Design<br>"
+        "• Participating in Coding Events"
+    ),
+
+    "8": (
+        "<b>Resume </b><br>"
+        "Download here  <a href='https://drive.google.com/file/d/1qZkUXWCL3JRRuSaVOuITsaX0cnuzNXqD/view?usp=drive_link' target='_blank'>View Resume</a>"
     )
 }
 
@@ -78,29 +91,37 @@ def index():
 def get_response():
     data = request.json or {}
     user_msg = data.get("message", "").strip()
+
     if not user_msg:
         return jsonify({"reply": "Please type a message."})
 
     u = user_msg.lower()
 
-    # Greetings -> menu
+    # ✅ Greeting
     if u in ["hi", "hello", "hey", "hii", "hi!"]:
         return jsonify({"reply": MENU_REPLY})
 
-    # If user sent a number 1-6
-    if u in ["1","2","3","4","5","6"]:
+    # ✅ FIXED: now supports 1–8
+    if u in ["1","2","3","4","5","6","7","8"]:
         return jsonify({"reply": DETAILED[u]})
 
-    # If user wrote full words matching menu
+    # ✅ FIXED mapping
     mapping = {
-        "experience": "1", "projects": "2", "project": "2", "studies": "3",
-        "study": "3", "skills": "4", "languages": "5", "activities": "6", "activity":"6"
+        "experience": "1",
+        "projects": "2", "project": "2",
+        "studies": "3", "study": "3",
+        "skills": "4",
+        "languages": "5",
+        "certifications": "6", "certification": "6",
+        "activities": "7", "activity": "7",
+        "resume": "8", "cv": "8"
     }
+
     for key, num in mapping.items():
         if key in u:
             return jsonify({"reply": DETAILED[num]})
 
-    # If none of the above: try OpenAI (if API key exists), else fallback ask to use 1-6
+    # ✅ OpenAI fallback
     if openai.api_key:
         try:
             messages = [
@@ -110,22 +131,29 @@ def get_response():
             resp = openai.ChatCompletion.create(
                 model="gpt-3.5-turbo",
                 messages=messages,
-                max_tokens=250,
+                max_tokens=200,
                 temperature=0.7,
             )
             reply_text = resp["choices"][0]["message"]["content"].strip()
             return jsonify({"reply": reply_text})
-        except Exception as e:
-            # fallback message on error
-            return jsonify({"reply": "Sorry, I couldn't get a reply right now. Please try again or type a number between 1–6."})
-    else:
-        # if no OpenAI key, ask user to use the menu
-        fallback = (
-            "Sorry 😅 I can only answer the menu options right now. "
-            "Please reply with a number between <b>1–6</b> to learn about me.<br><br>"
-            "1️⃣ Experience<br>2️⃣ Projects<br>3️⃣ Studies<br>4️⃣ Skills<br>5️⃣ Languages<br>6️⃣ Activities"
-        )
-        return jsonify({"reply": fallback})
+        except:
+            return jsonify({"reply": "⚠️ Error fetching AI response. Try again."})
+
+    # ✅ Better fallback
+    fallback = (
+        "I can help you explore my portfolio <br><br>"
+        "Please choose an option (1–8):<br>"
+        "1️⃣ Experience<br>"
+        "2️⃣ Projects<br>"
+        "3️⃣ Studies<br>"
+        "4️⃣ Skills<br>"
+        "5️⃣ Languages<br>"
+        "6️⃣ Certifications<br>"
+        "7️⃣ Activities<br>"
+        "8️⃣ Resume"
+    )
+
+    return jsonify({"reply": fallback})
 
 if __name__ == "__main__":
     app.run(debug=True)

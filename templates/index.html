@@ -11,9 +11,11 @@
   <div class="chat-wrapper">
     <div class="sidebar">
       <div class="profile">
-        <div class="avatar">SR</div>
+        <div class="avatar">
+  <img src="{{ url_for('static', filename='profile.jpeg') }}" alt="Shekh Roza">
+</div>
         <div class="name">Shekh Roza</div>
-        <div class="role">Developer • AI • Flask</div>
+        <div class="role">AI & Data Science</div>
       </div>
       <div class="quick-actions">
         <button data-msg="Hi">Say Hi</button>
@@ -22,19 +24,20 @@
         <button data-msg="3">Studies</button>
         <button data-msg="4">Skills</button>
         <button data-msg="5">Languages</button>
-        <button data-msg="6">Activities</button>
+        <button data-msg="6">Certifications</button>
+        <button data-msg="7">Activities</button>
+        <button data-msg="8">Resume</button>
       </div>
     </div>
 
     <div class="chat-panel">
-      <div class="header">RozaBot</div>
+      <div class="header">Online..</div>
 
       <div id="chat-box" class="chat-box">
-        <div class="bot-message">Hi 👋  — type "Hi" to know about me</div>
+        <div class="bot-message">Hi — type "Hi" to connect with me</div>
       </div>
 
       <div class="input-area">
-        <button id="mic-btn" title="Voice input">🎤</button>
         <input id="user-input" type="text" placeholder="Type a message..." autocomplete="off" />
         <button id="send-btn">Send</button>
       </div>
